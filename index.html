@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>NutriApp</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>🥗 NutriApp</h1>
+      <span id="fecha-hoy" class="subtitulo">Hoy</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="btn-deshacer" class="btn-icon" title="Deshacer último registro" disabled>↩️ Deshacer</button>
+      <button id="btn-abrir-ia" class="btn-icon accent" title="Agregar comida con IA o JSON">🤖 +IA</button>
+    </div>
+  </header>
+
+  <!-- Resumen rápido siempre visible -->
+  <section class="resumen-bar">
+    <div class="mini-stat">
+      <span>💧 Agua</span>
+      <strong id="res-agua">0 / 2100 ml</strong>
+    </div>
+    <div class="mini-stat">
+      <span>🔥 Kcal</span>
+      <strong id="res-kcal">0 / 2300</strong>
+    </div>
+    <div class="mini-stat">
+      <span>🥩 Prot</span>
+      <strong id="res-prot">0 / 108 g</strong>
+    </div>
+    <div class="mini-stat">
+      <span>☀️ Vit D</span>
+      <strong id="res-vitd">0 / 600 UI</strong>
+    </div>
+  </section>
+
+  <!-- Contenido de Pestañas -->
+  <main class="container">
+    <!-- PESTAÑA 1: REGISTRO RÁPIDO -->
+    <section id="tab-registro" class="tab-content active">
+      <!-- Sugeridor Inteligente -->
+      <div id="sugeridor-box" class="card sugeridor">
+        💡 Cargando sugerencia del día...
+      </div>
+
+      <!-- Multiplicador + Filtro -->
+      <div class="controles-rapidos">
+        <div class="multiplicador-group" role="group" aria-label="Multiplicador de porción">
+          <button class="mult-btn active" data-mult="1">x1</button>
+          <button class="mult-btn" data-mult="2">x2</button>
+          <button class="mult-btn" data-mult="3">x3</button>
+        </div>
+        <button id="btn-toggle-editar-botones" class="btn-sec">✏️ Editar botones</button>
+      </div>
+
+      <!-- Grilla de 1 toque -->
+      <div id="grid-alimentos" class="grid-alimentos"></div>
+
+      <!-- Historial de hoy -->
+      <div class="card historial-hoy">
+        <div class="card-header">
+          <h3>📋 Consumido hoy</h3>
+          <button id="btn-historial-7d" class="btn-link">Ver 7 días 📅</button>
+        </div>
+        <ul id="lista-hoy" class="lista-consumo"></ul>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 2: NUTRIENTES ORDENADOS -->
+    <section id="tab-nutrientes" class="tab-content">
+      <div id="contenedor-nutrientes"></div>
+    </section>
+
+    <!-- PESTAÑA 3: PERFIL Y METAS -->
+    <section id="tab-perfil" class="tab-content">
+      <div class="card">
+        <h3>👤 Perfil (Cálculo Automático)</h3>
+        <div class="form-grid">
+          <label>
+            Peso (kg)
+            <input type="number" id="inp-peso" value="60" min="20" max="250" step="0.5" />
+          </label>
+          <label>
+            Edad (años)
+            <input type="number" id="inp-edad" value="16" min="10" max="100" />
+          </label>
+          <label class="full">
+            Nivel de actividad física
+            <select id="inp-actividad">
+              <option value="1.35">Ligero (poco ejercicio)</option>
+              <option value="1.55" selected>Moderado (entrenamiento en casa / 3-5 días)</option>
+              <option value="1.75">Intenso (deporte diario / muy activo)</option>
+            </select>
+          </label>
+        </div>
+        <button id="btn-recalcular" class="btn-primary full">🔄 Recalcular metas según perfil</button>
+      </div>
+
+      <div class="card">
+        <h3>🎯 Metas Diarias (Editables manualmente)</h3>
+        <div id="form-metas-manuales" class="form-grid"></div>
+        <button id="btn-guardar-metas" class="btn-primary full">💾 Guardar metas manuales</button>
+      </div>
+
+      <div class="card">
+        <h3>📦 Respaldo y Datos</h3>
+        <div class="btn-row">
+          <button id="btn-exportar" class="btn-sec">⬇️ Exportar JSON</button>
+          <button id="btn-importar" class="btn-sec">⬆️ Importar JSON</button>
+          <input type="file" id="file-importar" accept=".json" hidden />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Navegación Inferior -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="tab-registro">⚡ Rápido</button>
+    <button class="nav-btn" data-tab="tab-nutrientes">📊 Nutrientes</button>
+    <button class="nav-btn" data-tab="tab-perfil">⚙️ Perfil</button>
+  </nav>
+
+  <!-- MODAL IA / JSON -->
+  <div id="modal-ia" class="modal hidden">
+    <div class="modal-content">
+      <div class="card-header">
+        <h3>🤖 Sumar comida con IA (Sin API)</h3>
+        <button id="btn-cerrar-modal" class="btn-icon">✖️</button>
+      </div>
+      <p class="texto-suave">1. Copiá el prompt y abrilo en ChatGPT o Gemini.<br>2. Pegá el JSON que te devuelva para crear el botón rápido.</p>
+      <div class="btn-row">
+        <button id="btn-copiar-prompt" class="btn-primary">📋 Copiar Prompt</button>
+        <a href="https://google.com" target="_blank" rel="noopener" class="btn-sec">✨ Abrir Gemini</a>
+        <a href="https://chatgpt.com" target="_blank" rel="noopener" class="btn-sec">💬 Abrir ChatGPT</a>
+      </div>
+      <textarea id="txt-json-comida" rows="6" placeholder='Pegá aquí el JSON de la comida...'></textarea>
+      <button id="btn-procesar-json" class="btn-primary full">➕ Agregar botón a Registro Rápido</button>
+    </div>
+  </div>
+
+  <!-- MODAL HISTORIAL 7 DÍAS -->
+  <div id="modal-historial" class="modal hidden">
+    <div class="modal-content">
+      <div class="card-header">
+        <h3>📅 Últimos 7 días</h3>
+        <button id="btn-cerrar-historial" class="btn-icon">✖️</button>
+      </div>
+      <div id="contenido-7d"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
