@@ -268,7 +268,7 @@ input, select, textarea {
   background: #0b1120;
   border-top: 1px solid var(--border);
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   padding: 6px 8px;
   z-index: 25;
 }
@@ -328,4 +328,88 @@ input, select, textarea {
   font-size: 0.85rem;
   z-index: 60;
   box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+/* === NUEVOS ESTILOS: BARRAS CON RANGO, APRENDER Y MODAL NUTRIENTE === */
+.nutriente-row {
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.08s;
+}
+.nutriente-row:active {
+  transform: scale(0.99);
+  border-color: var(--info);
+}
+
+.rango-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.rango-info-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.8rem;
+  margin-top: 6px;
+}
+
+.alimento-fuente-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 6px;
+  font-size: 0.84rem;
+}
+
+/* Capítulos Aprender */
+details.capitulo-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+details.capitulo-card summary {
+  padding: 13px 14px;
+  font-weight: 700;
+  font-size: 0.94rem;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+details.capitulo-card summary::-webkit-details-marker { display: none; }
+details.capitulo-card[open] summary {
+  border-bottom: 1px solid var(--border);
+  color: var(--accent);
+}
+
+.capitulo-body {
+  padding: 12px 14px;
+  font-size: 0.86rem;
+  color: #cbd5e1;
+  line-height: 1.55;
+}
+
+.capitulo-body p { margin-bottom: 8px; }
+.capitulo-body ul { padding-left: 18px; margin-bottom: 8px; }
+.capitulo-body li { margin-bottom: 4px; }
+.tag-dato {
+  display: inline-block;
+  background: rgba(56, 189, 248, 0.15);
+  color: var(--info);
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 0.76rem;
+  font-weight: 600;
 }

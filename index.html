@@ -42,16 +42,13 @@
     </div>
   </section>
 
-  <!-- Contenido de Pestañas -->
   <main class="container">
     <!-- PESTAÑA 1: REGISTRO RÁPIDO -->
     <section id="tab-registro" class="tab-content active">
-      <!-- Sugeridor Inteligente -->
       <div id="sugeridor-box" class="card sugeridor">
         💡 Cargando sugerencia del día...
       </div>
 
-      <!-- Multiplicador + Filtro -->
       <div class="controles-rapidos">
         <div class="multiplicador-group" role="group" aria-label="Multiplicador de porción">
           <button class="mult-btn active" data-mult="1">x1</button>
@@ -61,10 +58,8 @@
         <button id="btn-toggle-editar-botones" class="btn-sec">✏️ Editar botones</button>
       </div>
 
-      <!-- Grilla de 1 toque -->
       <div id="grid-alimentos" class="grid-alimentos"></div>
 
-      <!-- Historial de hoy -->
       <div class="card historial-hoy">
         <div class="card-header">
           <h3>📋 Consumido hoy</h3>
@@ -76,13 +71,24 @@
 
     <!-- PESTAÑA 2: NUTRIENTES ORDENADOS -->
     <section id="tab-nutrientes" class="tab-content">
+      <p class="texto-suave" style="margin-bottom:8px;">👆 Tocá cualquier nutriente para ver qué alimentos lo aportan y sumarlos.</p>
       <div id="contenedor-nutrientes"></div>
     </section>
 
-    <!-- PESTAÑA 3: PERFIL Y METAS -->
+    <!-- PESTAÑA 3: APRENDER MIENTRAS COMÉS -->
+    <section id="tab-aprender" class="tab-content">
+      <div class="card">
+        <h3>📚 Guía Rápida de Nutrición</h3>
+        <p class="texto-suave">Capítulos cortos para leer mientras comés. Tocá un tema para desplegarlo.</p>
+        <input type="search" id="buscador-aprender" placeholder="🔍 Buscar (ej. hierro, sol, proteína, carne...)" />
+      </div>
+      <div id="contenedor-capitulos"></div>
+    </section>
+
+    <!-- PESTAÑA 4: PERFIL Y METAS -->
     <section id="tab-perfil" class="tab-content">
       <div class="card">
-        <h3>👤 Perfil (Cálculo Automático)</h3>
+        <h3>👤 Perfil y Objetivo</h3>
         <div class="form-grid">
           <label>
             Peso (kg)
@@ -100,12 +106,20 @@
               <option value="1.75">Intenso (deporte diario / muy activo)</option>
             </select>
           </label>
+          <label class="full">
+            Objetivo nutricional
+            <select id="inp-objetivo">
+              <option value="0" selected>Mantenimiento / Crecimiento normal</option>
+              <option value="300">Superávit limpio (+300 kcal para ganar músculo)</option>
+              <option value="-300">Déficit suave (-300 kcal para definir)</option>
+            </select>
+          </label>
         </div>
         <button id="btn-recalcular" class="btn-primary full">🔄 Recalcular metas según perfil</button>
       </div>
 
       <div class="card">
-        <h3>🎯 Metas Diarias (Editables manualmente)</h3>
+        <h3>🎯 Metas Diarias (Editables)</h3>
         <div id="form-metas-manuales" class="form-grid"></div>
         <button id="btn-guardar-metas" class="btn-primary full">💾 Guardar metas manuales</button>
       </div>
@@ -121,12 +135,27 @@
     </section>
   </main>
 
-  <!-- Navegación Inferior -->
+  <!-- Navegación Inferior (4 pestañas) -->
   <nav class="bottom-nav">
     <button class="nav-btn active" data-tab="tab-registro">⚡ Rápido</button>
     <button class="nav-btn" data-tab="tab-nutrientes">📊 Nutrientes</button>
+    <button class="nav-btn" data-tab="tab-aprender">📚 Aprender</button>
     <button class="nav-btn" data-tab="tab-perfil">⚙️ Perfil</button>
   </nav>
+
+  <!-- MODAL DETALLE DE NUTRIENTE (Al tocar una barra) -->
+  <div id="modal-nutriente" class="modal hidden">
+    <div class="modal-content">
+      <div class="card-header">
+        <h3 id="detalle-nut-titulo">Nutriente</h3>
+        <button id="btn-cerrar-nutriente" class="btn-icon">✖️</button>
+      </div>
+      <p id="detalle-nut-desc" class="texto-suave"></p>
+      <div id="detalle-nut-rango" class="rango-info-box"></div>
+      <h4 style="margin: 10px 0 6px; font-size:0.9rem;">🍽️ Alimentos que lo aportan:</h4>
+      <div id="detalle-nut-alimentos"></div>
+    </div>
+  </div>
 
   <!-- MODAL IA / JSON -->
   <div id="modal-ia" class="modal hidden">
@@ -141,7 +170,7 @@
         <a href="https://google.com" target="_blank" rel="noopener" class="btn-sec">✨ Abrir Gemini</a>
         <a href="https://chatgpt.com" target="_blank" rel="noopener" class="btn-sec">💬 Abrir ChatGPT</a>
       </div>
-      <textarea id="txt-json-comida" rows="6" placeholder='Pegá aquí el JSON de la comida...'></textarea>
+      <textarea id="txt-json-comida" rows="5" placeholder='Pegá aquí el JSON de la comida...'></textarea>
       <button id="btn-procesar-json" class="btn-primary full">➕ Agregar botón a Registro Rápido</button>
     </div>
   </div>

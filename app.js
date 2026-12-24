@@ -3,35 +3,36 @@
 // ==========================================
 const NUTRIENTES_META = [
   // Nivel 1: Macros y Agua
-  { id: 'agua', nombre: 'Agua', unidad: 'ml', nivel: 'Nivel 1: Macros y Agua' },
-  { id: 'kcal', nombre: 'Calorías', unidad: 'kcal', nivel: 'Nivel 1: Macros y Agua' },
-  { id: 'prot', nombre: 'Proteínas', unidad: 'g', nivel: 'Nivel 1: Macros y Agua' },
-  { id: 'carb', nombre: 'Carbohidratos', unidad: 'g', nivel: 'Nivel 1: Macros y Agua' },
-  { id: 'grasas', nombre: 'Grasas totales', unidad: 'g', nivel: 'Nivel 1: Macros y Agua' },
-  { id: 'fibra', nombre: 'Fibra', unidad: 'g', nivel: 'Nivel 1: Macros y Agua' },
+  { id: 'agua', nombre: 'Agua', unidad: 'ml', nivel: 'Nivel 1: Macros y Agua', maxSeguro: 5000, desc: 'Transporta nutrientes, regula la temperatura y mantiene el rendimiento físico y mental.' },
+  { id: 'kcal', nombre: 'Calorías', unidad: 'kcal', nivel: 'Nivel 1: Macros y Agua', maxSeguro: 3800, desc: 'Energía total del día. Si entrenás o crecés, necesitás cubrirlas para construir tejido.' },
+  { id: 'prot', nombre: 'Proteínas', unidad: 'g', nivel: 'Nivel 1: Macros y Agua', maxSeguro: 200, desc: 'Ladrillos para reparar y hacer crecer músculos, tendones, piel y enzimas.' },
+  { id: 'carb', nombre: 'Carbohidratos', unidad: 'g', nivel: 'Nivel 1: Macros y Agua', maxSeguro: 500, desc: 'Combustible principal del cerebro y de los entrenamientos intensos (glucógeno).' },
+  { id: 'grasas', nombre: 'Grasas totales', unidad: 'g', nivel: 'Nivel 1: Macros y Agua', maxSeguro: 130, desc: 'Clave para producir hormonas (como testosterona) y absorber vitaminas A, D, E y K.' },
+  { id: 'fibra', nombre: 'Fibra', unidad: 'g', nivel: 'Nivel 1: Macros y Agua', maxSeguro: 65, desc: 'Alimenta la microbiota intestinal, mejora la digestión y estabiliza la energía.' },
 
   // Nivel 2: Electrolitos y Minerales Críticos
-  { id: 'potasio', nombre: 'Potasio', unidad: 'mg', nivel: 'Nivel 2: Electrolitos y Minerales Críticos' },
-  { id: 'magnesio', nombre: 'Magnesio', unidad: 'mg', nivel: 'Nivel 2: Electrolitos y Minerales Críticos' },
-  { id: 'hierro', nombre: 'Hierro', unidad: 'mg', nivel: 'Nivel 2: Electrolitos y Minerales Críticos' },
-  { id: 'calcio', nombre: 'Calcio', unidad: 'mg', nivel: 'Nivel 2: Electrolitos y Minerales Críticos' },
-  { id: 'zinc', nombre: 'Zinc', unidad: 'mg', nivel: 'Nivel 2: Electrolitos y Minerales Críticos' },
-  { id: 'sodio', nombre: 'Sodio', unidad: 'mg', nivel: 'Nivel 2: Electrolitos y Minerales Críticos', esLimite: true },
+  { id: 'potasio', nombre: 'Potasio', unidad: 'mg', nivel: 'Nivel 2: Electrolitos y Minerales Críticos', maxSeguro: 6000, desc: 'Evita calambres, regula la contracción muscular y equilibra el sodio.' },
+  { id: 'magnesio', nombre: 'Magnesio', unidad: 'mg', nivel: 'Nivel 2: Electrolitos y Minerales Críticos', maxSeguro: 800, desc: 'Participa en +300 reacciones: relajación muscular, sueño profundo y energía celular.' },
+  { id: 'hierro', nombre: 'Hierro', unidad: 'mg', nivel: 'Nivel 2: Electrolitos y Minerales Críticos', maxSeguro: 45, desc: 'Lleva oxígeno en la sangre a los músculos y el cerebro. Su falta da cansancio.' },
+  { id: 'calcio', nombre: 'Calcio', unidad: 'mg', nivel: 'Nivel 2: Electrolitos y Minerales Críticos', maxSeguro: 2500, desc: 'Fundamental a los 16 años para alcanzar el pico máximo de densidad ósea.' },
+  { id: 'zinc', nombre: 'Zinc', unidad: 'mg', nivel: 'Nivel 2: Electrolitos y Minerales Críticos', maxSeguro: 35, desc: 'Refuerza el sistema inmune, la cicatrización y la síntesis de proteínas.' },
+  { id: 'sodio', nombre: 'Sodio', unidad: 'mg', nivel: 'Nivel 2: Electrolitos y Minerales Críticos', maxSeguro: 2300, esLimite: true, desc: 'Necesario para hidratación y nervios, pero en exceso retiene líquidos y sube la presión.' },
 
   // Nivel 3: Vitaminas Esenciales
-  { id: 'vitD', nombre: 'Vitamina D', unidad: 'UI', nivel: 'Nivel 3: Vitaminas Esenciales' },
-  { id: 'vitC', nombre: 'Vitamina C', unidad: 'mg', nivel: 'Nivel 3: Vitaminas Esenciales' },
-  { id: 'vitB12', nombre: 'Vitamina B12', unidad: 'mcg', nivel: 'Nivel 3: Vitaminas Esenciales' },
-  { id: 'vitA', nombre: 'Vitamina A', unidad: 'mcg', nivel: 'Nivel 3: Vitaminas Esenciales' },
-  { id: 'complejoB', nombre: 'Complejo B (B1/B6/B9)', unidad: '%IDR', nivel: 'Nivel 3: Vitaminas Esenciales' },
+  { id: 'vitD', nombre: 'Vitamina D', unidad: 'UI', nivel: 'Nivel 3: Vitaminas Esenciales', maxSeguro: 4000, desc: 'Actúa como hormona: fija el calcio en huesos, mejora fuerza y estado de ánimo. 15 min de sol dan ~600-1000 UI.' },
+  { id: 'vitC', nombre: 'Vitamina C', unidad: 'mg', nivel: 'Nivel 3: Vitaminas Esenciales', maxSeguro: 2000, desc: 'Antioxidante, forma colágeno y triplica la absorción del hierro vegetal.' },
+  { id: 'vitB12', nombre: 'Vitamina B12', unidad: 'mcg', nivel: 'Nivel 3: Vitaminas Esenciales', maxSeguro: null, desc: 'Esencial para glóbulos rojos y sistema nervioso. El exceso se elimina por orina (sin límite tóxico).' },
+  { id: 'vitA', nombre: 'Vitamina A', unidad: 'mcg', nivel: 'Nivel 3: Vitaminas Esenciales', maxSeguro: 2800, desc: 'Clave para la vista nocturna, piel sana y defensas.' },
+  { id: 'complejoB', nombre: 'Complejo B (B1/B6/B9)', unidad: '%IDR', nivel: 'Nivel 3: Vitaminas Esenciales', maxSeguro: null, desc: 'Convierte la comida que comés en energía utilizable (ATP). Hidrosoluble: no se acumula.' },
 
   // Nivel 4: Micronutrientes Específicos
-  { id: 'vitE', nombre: 'Vitamina E', unidad: 'mg', nivel: 'Nivel 4: Micronutrientes Específicos' },
-  { id: 'vitK', nombre: 'Vitamina K', unidad: 'mcg', nivel: 'Nivel 4: Micronutrientes Específicos' },
-  { id: 'omega3', nombre: 'Omega-3', unidad: 'mg', nivel: 'Nivel 4: Micronutrientes Específicos' },
-  { id: 'selenio', nombre: 'Selenio', unidad: 'mcg', nivel: 'Nivel 4: Micronutrientes Específicos' },
-  { id: 'yodo', nombre: 'Yodo', unidad: 'mcg', nivel: 'Nivel 4: Micronutrientes Específicos' }
+  { id: 'vitE', nombre: 'Vitamina E', unidad: 'mg', nivel: 'Nivel 4: Micronutrientes Específicos', maxSeguro: 800, desc: 'Protege las membranas celulares del daño oxidativo tras entrenar.' },
+  { id: 'vitK', nombre: 'Vitamina K', unidad: 'mcg', nivel: 'Nivel 4: Micronutrientes Específicos', maxSeguro: null, desc: 'Coagulación normal y guía el calcio hacia los huesos en lugar de las arterias.' },
+  { id: 'omega3', nombre: 'Omega-3', unidad: 'mg', nivel: 'Nivel 4: Micronutrientes Específicos', maxSeguro: 5000, desc: 'Antiinflamatorio natural, mejora la concentración, memoria y salud cardiovascular.' },
+  { id: 'selenio', nombre: 'Selenio', unidad: 'mcg', nivel: 'Nivel 4: Micronutrientes Específicos', maxSeguro: 400, desc: 'Regula la glándula tiroides y el metabolismo.' },
+  { id: 'yodo', nombre: 'Yodo', unidad: 'mcg', nivel: 'Nivel 4: Micronutrientes Específicos', maxSeguro: 900, desc: 'Indispensable para hormonas tiroideas y energía diaria.' }
 ];
+
 
 // ==========================================
 // 2. ALIMENTOS RÁPIDOS INICIALES
@@ -52,19 +53,15 @@ const ALIMENTOS_DEFAULT = [
 // ==========================================
 // 3. CÁLCULO DE METAS DINÁMICAS (60kg / 16 años)
 // ==========================================
-function calcularMetasPorPerfil(peso, edad, factorActividad) {
-  // Agua: ~35 ml por kg
+function calcularMetasPorPerfil(peso, edad, factorActividad, ajusteKcal = 0) {
   const agua = Math.round(peso * 35);
-  // TMB estimada juvenil/adulto joven + factor actividad
   const tmb = (10 * peso) + (6.25 * 170) - (5 * edad) + 5;
-  const kcal = Math.round(tmb * factorActividad);
-  // Proteína: 1.8 g/kg (ideal crecimiento + entrenamiento)
+  const kcal = Math.round(tmb * factorActividad) + ajusteKcal; // <-- acá se suma +300 o -300
   const prot = Math.round(peso * 1.8);
-  // Grasas: ~28% de kcal
   const grasas = Math.round((kcal * 0.28) / 9);
-  // Carbos: resto de kcal
   const carb = Math.round((kcal - (prot * 4) - (grasas * 9)) / 4);
   const fibra = Math.round((kcal / 1000) * 14);
+  // ... el resto de la función queda exactamente igual
 
   return {
     agua, kcal, prot, carb, grasas, fibra,
@@ -222,6 +219,12 @@ function renderTodo() {
   document.getElementById('res-prot').textContent = `${Math.round(totales.prot)} / ${state.metas.prot} g`;
   document.getElementById('res-vitd').textContent = `${Math.round(totales.vitD)} / ${state.metas.vitD} UI`;
 
+  document.getElementById('inp-peso').value = state.perfil.peso;
+  document.getElementById('inp-edad').value = state.perfil.edad;
+  document.getElementById('inp-actividad').value = String(state.perfil.actividad);
+  document.getElementById('inp-objetivo').value = String(state.perfil.objetivo || 0); // <-- agregá esta línea
+
+
   // Botón deshacer
   document.getElementById('btn-deshacer').disabled = state.registrosHoy.length === 0;
 
@@ -286,24 +289,28 @@ function renderTodo() {
 
     const actual = Math.round((totales[n.id] || 0) * 10) / 10;
     const meta = state.metas[n.id] || 1;
-    const pct = Math.min(100, Math.round((actual / meta) * 100));
+    const maxSeg = n.maxSeguro;
     const diff = Math.round((meta - actual) * 10) / 10;
+
+    // Escala visual: si tiene maxSeguro, la barra llega hasta maxSeguro; si no, hasta meta
+    const techoVisual = maxSeg ? Math.max(meta * 1.2, maxSeg) : meta;
+    const pct = Math.min(100, Math.round((actual / techoVisual) * 100));
 
     let estadoTexto = `Faltan ${diff} ${n.unidad}`;
     let claseEstado = '';
     let claseBarra = '';
 
-    if (n.esLimite) {
-      if (actual > meta) {
-        estadoTexto = `⚠️ Te pasaste por ${Math.abs(diff)} ${n.unidad}`;
-        claseEstado = 'exceso';
-        claseBarra = 'danger';
-      } else {
-        estadoTexto = `Margen disponible: ${diff} ${n.unidad}`;
-        if (pct > 80) claseBarra = 'warn';
-      }
+    if (maxSeg && actual > maxSeg) {
+      estadoTexto = `🔴 Exceso: superaste el límite seguro (${maxSeg} ${n.unidad})`;
+      claseEstado = 'exceso';
+      claseBarra = 'danger';
+    } else if (maxSeg && actual > meta && actual >= maxSeg * 0.85) {
+      estadoTexto = `🟡 Zona alta (máx. seguro: ${maxSeg} ${n.unidad})`;
+      claseBarra = 'warn';
     } else if (diff <= 0) {
-      estadoTexto = `✅ Meta alcanzada (+${Math.abs(diff)} ${n.unidad})`;
+      estadoTexto = maxSeg
+        ? `🟢 Rango óptimo (máx. seguro: ${maxSeg} ${n.unidad})`
+        : `🟢 Meta alcanzada (sin límite de exceso)`;
       claseEstado = 'ok';
     }
 
@@ -311,14 +318,20 @@ function renderTodo() {
     row.className = 'nutriente-row';
     row.innerHTML = `
       <div class="nutriente-top">
-        <strong>${n.nombre}</strong>
-        <span>${actual} / ${meta} ${n.unidad} (${pct}%)</span>
+        <strong>${n.nombre} ℹ️</strong>
+        <span>${actual} / ${meta} ${n.unidad}</span>
       </div>
       <div class="progress-bg">
         <div class="progress-fill ${claseBarra}" style="width: ${pct}%"></div>
       </div>
+      <div class="rango-labels">
+        <span>0</span>
+        <span>Meta: ${meta}</span>
+        <span>${maxSeg ? 'Máx: ' + maxSeg : 'Sin tope'}</span>
+      </div>
       <div class="nutriente-faltante ${claseEstado}" style="margin-top:4px">${estadoTexto}</div>
     `;
+    row.addEventListener('click', () => abrirDetalleNutriente(n, actual, meta));
     contNut.appendChild(row);
   });
 
@@ -395,12 +408,15 @@ document.getElementById('btn-recalcular').addEventListener('click', () => {
   const peso = parseFloat(document.getElementById('inp-peso').value) || 60;
   const edad = parseInt(document.getElementById('inp-edad').value, 10) || 16;
   const actividad = parseFloat(document.getElementById('inp-actividad').value) || 1.55;
-  state.perfil = { peso, edad, actividad };
-  state.metas = calcularMetasPorPerfil(peso, edad, actividad);
+  const objetivo = parseInt(document.getElementById('inp-objetivo').value, 10) || 0;
+
+  state.perfil = { peso, edad, actividad, objetivo };
+  state.metas = calcularMetasPorPerfil(peso, edad, actividad, objetivo);
   guardarEstado();
   renderTodo();
   mostrarToast('🔄 Metas recalculadas');
 });
+
 
 // Guardar metas manuales
 document.getElementById('btn-guardar-metas').addEventListener('click', () => {
@@ -509,6 +525,125 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   });
 }
+
+// ==========================================
+// 8. DETALLE AL TOCAR BARRA DE NUTRIENTE
+// ==========================================
+const modalNut = document.getElementById('modal-nutriente');
+document.getElementById('btn-cerrar-nutriente').addEventListener('click', () => modalNut.classList.add('hidden'));
+
+function abrirDetalleNutriente(n, actual, meta) {
+  document.getElementById('detalle-nut-titulo').textContent = `${n.nombre} (${actual} / ${meta} ${n.unidad})`;
+  document.getElementById('detalle-nut-desc').textContent = n.desc;
+  document.getElementById('detalle-nut-rango').innerHTML = n.maxSeguro
+    ? `🟢 <strong>Meta diaria:</strong> ${meta} ${n.unidad} &nbsp;|&nbsp; 🔴 <strong>Tope seguro:</strong> ${n.maxSeguro} ${n.unidad}`
+    : `🟢 <strong>Meta diaria:</strong> ${meta} ${n.unidad} &nbsp;|&nbsp; ✅ <strong>Sin tope tóxico</strong> por alimentos`;
+
+  const fuentes = state.alimentos
+    .filter(al => (al.valores[n.id] || 0) > 0)
+    .sort((a, b) => (b.valores[n.id] || 0) - (a.valores[n.id] || 0));
+
+  const contFuentes = document.getElementById('detalle-nut-alimentos');
+  if (fuentes.length === 0) {
+    contFuentes.innerHTML = '<p class="texto-suave">Ningún botón rápido actual aporta este nutriente.</p>';
+  } else {
+    contFuentes.innerHTML = '';
+    fuentes.forEach(al => {
+      const cant = al.valores[n.id];
+      const div = document.createElement('div');
+      div.className = 'alimento-fuente-item';
+      div.innerHTML = `
+        <div><strong>${al.nombre}</strong><br><span class="texto-suave">${al.porcion} → <b>+${cant} ${n.unidad}</b></span></div>
+        <button class="btn-primary" style="padding:5px 10px;">+1</button>
+      `;
+      div.querySelector('button').addEventListener('click', () => {
+        registrarAlimento(al);
+        modalNut.classList.add('hidden');
+      });
+      contFuentes.appendChild(div);
+    });
+  }
+  modalNut.classList.remove('hidden');
+}
+
+// ==========================================
+// 9. PESTAÑA APRENDER (CAPÍTULOS DIDÁCTICOS)
+// ==========================================
+const CAPITULOS_APRENDER = [
+  {
+    titulo: '☀️ ¿Qué son las UI del Sol y cuánta Vitamina D necesito?',
+    tags: 'sol vitamina d ui rayos uvb tiempo',
+    html: `<p><strong>UI</strong> significa <em>Unidades Internacionales</em> y mide la actividad biológica de vitaminas como la D.</p>
+    <ul>
+      <li><strong>Meta diaria (16 años):</strong> 600 UI.</li>
+      <li><strong>15 minutos de sol directo</strong> (brazos y piernas, sin protector, cerca del mediodía) fabrican entre <strong>600 y 1.000 UI</strong>. ¡Con eso ya cubrís el día!</li>
+      <li><strong>¿Y si tomo 2 horas de sol?</strong> Tu piel tiene un freno natural y deja de producir Vitamina D extra (no te intoxicás por el sol), aunque sí podés quemarte la piel. El tope de <strong>4.000 UI</strong> aplica sobre todo si tomás suplementos en gotas/pastillas.</li>
+    </ul>`
+  },
+  {
+    titulo: '🥩 ¿Qué aporta cada alimento básico de tu día?',
+    tags: 'carne pollo huevo banana leche fideos pan proteina',
+    html: `<ul>
+      <li><strong>🍗 Pechuga de pollo (150g):</strong> ~46g de proteína pura, muy poca grasa y vitaminas del complejo B.</li>
+      <li><strong>🥩 Carne vacuna (150g):</strong> ~42g de proteína + <strong>Hierro hemo</strong> (el que mejor se absorbe), <strong>Zinc</strong> y <strong>Vitamina B12</strong>.</li>
+      <li><strong>🥚 Huevo (1 unidad):</strong> ~6.3g de proteína de máxima calidad, grasas saludables, Vitamina D, A, B12 y colina para el cerebro.</li>
+      <li><strong>🍌 Banana (1 unidad):</strong> ~27g de carbohidratos de rápida energía + <strong>422 mg de Potasio</strong> y Vitamina B6.</li>
+      <li><strong>🥛 Leche (1 taza):</strong> ~8g de proteína + <strong>300 mg de Calcio</strong>, Yodo y Vitamina B12.</li>
+    </ul>`
+  },
+  {
+    titulo: '💪 ¿Para qué sirve cada nutriente en el cuerpo?',
+    tags: 'proteina carbohidratos grasas musculo energia hormonas',
+    html: `<ul>
+      <li><strong>Proteínas:</strong> Reparan las micro-roturas del entrenamiento y construyen músculo nuevo.</li>
+      <li><strong>Carbohidratos:</strong> Llenan los depósitos de glucógeno muscular para que rindas fuerte al entrenar y estudiar.</li>
+      <li><strong>Grasas:</strong> Son la materia prima para fabricar hormonas clave en la adolescencia.</li>
+      <li><strong>Potasio y Magnesio:</strong> Permiten que el músculo se contraiga y relaje sin calambres.</li>
+    </ul>`
+  },
+  {
+    titulo: '⚡ Combos inteligentes (Sinergias nutricionales)',
+    tags: 'hierro vitamina c absorber calcio cafe',
+    html: `<p>Algunos nutrientes se ayudan (o se bloquean) entre sí:</p>
+    <ul>
+      <li><strong>Hierro + Vitamina C:</strong> Tomar jugo de naranja o comer fruta después de comidas con hierro multiplica su absorción.</li>
+      <li><strong>Calcio vs. Hierro:</strong> Si tomás mucha leche junto con carne o lentejas, el calcio compite con el hierro.</li>
+      <li><strong>Vitamina D + Grasas:</strong> La Vitamina D es liposoluble; se absorbe mucho mejor junto a comidas con algo de grasa (como huevo o carne).</li>
+    </ul>`
+  },
+  {
+    titulo: '🧪 Vitaminas que se acumulan vs. las que se eliminan',
+    tags: 'b12 vitamina c exceso limite verde rojo',
+    html: `<p>¿Por qué algunas barras de NutriApp no se ponen rojas aunque te pases?</p>
+    <ul>
+      <li><strong>Hidrosolubles (Complejo B y Vitamina C):</strong> Se disuelven en agua. Si comés B12 de más en un asado, tu cuerpo usa lo que necesita y elimina el resto por orina.</li>
+      <li><strong>Liposolubles (A, D, E, K) y Minerales (Hierro, Sodio):</strong> Se almacenan en el hígado o tejidos, por eso tienen un tope máximo seguro (barra amarilla/roja).</li>
+    </ul>`
+  }
+];
+
+function renderCapitulos(filtro = '') {
+  const cont = document.getElementById('contenedor-capitulos');
+  if (!cont) return;
+  const q = filtro.toLowerCase().trim();
+  const filtrados = CAPITULOS_APRENDER.filter(c =>
+    !q || c.titulo.toLowerCase().includes(q) || c.tags.includes(q) || c.html.toLowerCase().includes(q)
+  );
+
+  cont.innerHTML = filtrados.map((c, idx) => `
+    <details class="capitulo-card" ${idx === 0 && !q ? 'open' : ''}>
+      <summary>${c.titulo} <span>▼</span></summary>
+      <div class="capitulo-body">${c.html}</div>
+    </details>
+  `).join('');
+}
+
+const inpBuscadorAprender = document.getElementById('buscador-aprender');
+if (inpBuscadorAprender) {
+  inpBuscadorAprender.addEventListener('input', (e) => renderCapitulos(e.target.value));
+}
+renderCapitulos();
+
 
 // Inicializar
 renderTodo();
