@@ -43,8 +43,8 @@
   </section>
 
   <main class="container">
-    <!-- PESTAÑA 1: REGISTRO RÁPIDO -->
-    <section id="tab-registro" class="tab-content active">
+    <!-- PESTAÑA 1: HOME (Más usadas / Recientes) -->
+    <section id="tab-home" class="tab-content active">
       <div id="sugeridor-box" class="card sugeridor">
         💡 Cargando sugerencia del día...
       </div>
@@ -55,10 +55,10 @@
           <button class="mult-btn" data-mult="2">x2</button>
           <button class="mult-btn" data-mult="3">x3</button>
         </div>
-        <button id="btn-toggle-editar-botones" class="btn-sec">✏️ Editar botones</button>
+        <span class="texto-suave" style="margin:0;">⭐ Tus más usadas</span>
       </div>
 
-      <div id="grid-alimentos" class="grid-alimentos"></div>
+      <div id="grid-home" class="grid-alimentos"></div>
 
       <div class="card historial-hoy">
         <div class="card-header">
@@ -69,23 +69,43 @@
       </div>
     </section>
 
-    <!-- PESTAÑA 2: NUTRIENTES ORDENADOS -->
+    <!-- PESTAÑA 2: MENÚ COMPLETO DE ALIMENTOS -->
+    <section id="tab-menu" class="tab-content">
+      <div class="card">
+        <div class="card-header">
+          <h3>🍽️ Menú de Alimentos</h3>
+          <button id="btn-toggle-editar-botones" class="btn-sec" style="padding:5px 9px; font-size:0.78rem;">✏️ Editar</button>
+        </div>
+        <p class="texto-suave">Tocá el alimento para sumarlo, o tocá <strong>ℹ️</strong> para ver todos sus minerales y vitaminas.</p>
+        <input type="search" id="buscador-menu" placeholder="🔍 Buscar comida (ej. atún, ravioles, nueces, tomate...)" />
+        <div class="filtros-cat" id="filtros-cat">
+          <button class="cat-btn active" data-cat="todos">Todos</button>
+          <button class="cat-btn" data-cat="proteina">🥩 Proteínas</button>
+          <button class="cat-btn" data-cat="carbos">🍝 Comidas/Carbos</button>
+          <button class="cat-btn" data-cat="frutas_verduras">🍎 Frutas/Verduras</button>
+          <button class="cat-btn" data-cat="grasas_snacks">🥜 Frutos secos/Extras</button>
+        </div>
+      </div>
+      <div id="grid-menu" class="grid-alimentos"></div>
+    </section>
+
+    <!-- PESTAÑA 3: NUTRIENTES ORDENADOS -->
     <section id="tab-nutrientes" class="tab-content">
       <p class="texto-suave" style="margin-bottom:8px;">👆 Tocá cualquier nutriente para ver qué alimentos lo aportan y sumarlos.</p>
       <div id="contenedor-nutrientes"></div>
     </section>
 
-    <!-- PESTAÑA 3: APRENDER MIENTRAS COMÉS -->
+    <!-- PESTAÑA 4: APRENDER -->
     <section id="tab-aprender" class="tab-content">
       <div class="card">
-        <h3>📚 Guía Rápida de Nutrición</h3>
-        <p class="texto-suave">Capítulos cortos para leer mientras comés. Tocá un tema para desplegarlo.</p>
-        <input type="search" id="buscador-aprender" placeholder="🔍 Buscar (ej. hierro, sol, proteína, carne...)" />
+        <h3>📚 Guía Completa de Nutrición</h3>
+        <p class="texto-suave">Capítulos cortos y prácticos para leer mientras comés.</p>
+        <input type="search" id="buscador-aprender" placeholder="🔍 Buscar tema (ej. hierro, sol, músculo, hidratación...)" />
       </div>
       <div id="contenedor-capitulos"></div>
     </section>
 
-    <!-- PESTAÑA 4: PERFIL Y METAS -->
+    <!-- PESTAÑA 5: PERFIL Y METAS -->
     <section id="tab-perfil" class="tab-content">
       <div class="card">
         <h3>👤 Perfil y Objetivo</h3>
@@ -135,13 +155,27 @@
     </section>
   </main>
 
-  <!-- Navegación Inferior (4 pestañas) -->
+  <!-- Navegación Inferior (5 pestañas) -->
   <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="tab-registro">⚡ Rápido</button>
+    <button class="nav-btn active" data-tab="tab-home">⚡ Home</button>
+    <button class="nav-btn" data-tab="tab-menu">🍽️ Menú</button>
     <button class="nav-btn" data-tab="tab-nutrientes">📊 Nutrientes</button>
     <button class="nav-btn" data-tab="tab-aprender">📚 Aprender</button>
     <button class="nav-btn" data-tab="tab-perfil">⚙️ Perfil</button>
   </nav>
+
+  <!-- MODAL DETALLE DE ALIMENTO (Al tocar ℹ️ en una comida) -->
+  <div id="modal-alimento" class="modal hidden">
+    <div class="modal-content">
+      <div class="card-header">
+        <h3 id="ficha-al-titulo">Alimento</h3>
+        <button id="btn-cerrar-alimento" class="btn-icon">✖️</button>
+      </div>
+      <p id="ficha-al-porcion" class="texto-suave"></p>
+      <div id="ficha-al-lista" style="margin:10px 0;"></div>
+      <button id="btn-ficha-agregar" class="btn-primary full">➕ Registrar 1 porción ahora</button>
+    </div>
+  </div>
 
   <!-- MODAL DETALLE DE NUTRIENTE (Al tocar una barra) -->
   <div id="modal-nutriente" class="modal hidden">
@@ -164,14 +198,14 @@
         <h3>🤖 Sumar comida con IA (Sin API)</h3>
         <button id="btn-cerrar-modal" class="btn-icon">✖️</button>
       </div>
-      <p class="texto-suave">1. Copiá el prompt y abrilo en ChatGPT o Gemini.<br>2. Pegá el JSON que te devuelva para crear el botón rápido.</p>
+      <p class="texto-suave">1. Copiá el prompt y abrilo en ChatGPT o Gemini.<br>2. Pegá el JSON que te devuelva para sumarlo al Menú.</p>
       <div class="btn-row">
         <button id="btn-copiar-prompt" class="btn-primary">📋 Copiar Prompt</button>
         <a href="https://google.com" target="_blank" rel="noopener" class="btn-sec">✨ Abrir Gemini</a>
         <a href="https://chatgpt.com" target="_blank" rel="noopener" class="btn-sec">💬 Abrir ChatGPT</a>
       </div>
       <textarea id="txt-json-comida" rows="5" placeholder='Pegá aquí el JSON de la comida...'></textarea>
-      <button id="btn-procesar-json" class="btn-primary full">➕ Agregar botón a Registro Rápido</button>
+      <button id="btn-procesar-json" class="btn-primary full">➕ Agregar comida al Menú</button>
     </div>
   </div>
 

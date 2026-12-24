@@ -268,8 +268,9 @@ input, select, textarea {
   background: #0b1120;
   border-top: 1px solid var(--border);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  padding: 6px 8px;
+  grid-template-columns: repeat(5, 1fr);
+  font-size: 0.76rem;
+  padding: 7px 2px;
   z-index: 25;
 }
 
@@ -412,4 +413,60 @@ details.capitulo-card[open] summary {
   border-radius: 6px;
   font-size: 0.76rem;
   font-weight: 600;
+}
+.bottom-nav { grid-template-columns: repeat(5, 1fr); }
+.nav-btn { font-size: 0.76rem; padding: 7px 2px; }
+
+.btn-info-item {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: rgba(56, 189, 248, 0.15);
+  color: var(--info);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.filtros-cat {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-top: 8px;
+}
+
+.cat-btn {
+  background: var(--bg);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  padding: 5px 10px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.cat-btn.active {
+  background: var(--accent);
+  color: #052e16;
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+.ficha-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.ficha-item {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  display: flex;
+  justify-content: space-between;
 }
