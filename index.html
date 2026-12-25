@@ -77,16 +77,27 @@
           <button id="btn-toggle-editar-botones" class="btn-sec" style="padding:5px 9px; font-size:0.78rem;">✏️ Editar</button>
         </div>
         <p class="texto-suave">Tocá el alimento para sumarlo, o tocá <strong>ℹ️</strong> para ver todos sus minerales y vitaminas.</p>
-        <input type="search" id="buscador-menu" placeholder="🔍 Buscar comida (ej. atún, ravioles, nueces, tomate...)" />
+        <input type="search" id="buscador-menu" placeholder="🔍 Buscar comida (ej. milanesa, asado, dulce, chocotorta...)" />
         <div class="filtros-cat" id="filtros-cat">
           <button class="cat-btn active" data-cat="todos">Todos</button>
-          <button class="cat-btn" data-cat="proteina">🥩 Proteínas</button>
-          <button class="cat-btn" data-cat="carbos">🍝 Comidas/Carbos</button>
+          <button class="cat-btn" data-cat="proteina">🥩 Carnes/Prot</button>
+          <button class="cat-btn" data-cat="carbos">🍝 Platos/Carbos</button>
           <button class="cat-btn" data-cat="frutas_verduras">🍎 Frutas/Verduras</button>
-          <button class="cat-btn" data-cat="grasas_snacks">🥜 Frutos secos/Extras</button>
+          <button class="cat-btn" data-cat="dulces_postres">🍰 Dulces/Postres</button>
+          <button class="cat-btn" data-cat="grasas_snacks">🥜 Panificados/Extras</button>
         </div>
       </div>
+
       <div id="grid-menu" class="grid-alimentos"></div>
+
+      <!-- Lista consumido hoy visible también en Menú -->
+      <div class="card historial-hoy">
+        <div class="card-header">
+          <h3>📋 Consumido hoy</h3>
+          <span class="texto-suave" style="margin:0;">Verificación rápida</span>
+        </div>
+        <ul id="lista-hoy-menu" class="lista-consumo"></ul>
+      </div>
     </section>
 
     <!-- PESTAÑA 3: NUTRIENTES ORDENADOS -->
